@@ -10,7 +10,7 @@ terraform {
 provider "kubernetes" {
   # Find host variable via
   # awk '/server/ {print $NF}' ~/.kube/config
-  host           = "https://127.0.0.1:63546"
+  host           = var.host
   config_path    = "~/.kube/config"
   config_context = "minikube"
 }
