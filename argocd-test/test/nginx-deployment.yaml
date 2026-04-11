@@ -20,5 +20,6 @@ spec:
         - image: nginx:1.29.8
           name: nginx
           resources: {}
-          target-port: 80
+          ports:
+            - containerPort: 80
 status: {}
