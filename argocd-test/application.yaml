@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-argo-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/csongorhg/terraform-k8s-minikube
+    targetRevision: HEAD
+    path: argocd-test/test
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: namespace-app
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+    automated:
+      selfHeal: true
+      prune: true
